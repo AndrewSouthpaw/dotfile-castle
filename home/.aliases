@@ -14,7 +14,9 @@ alias ~="cd ~" # `cd` is probably faster to type though
 alias dl="cd ~/Downloads"
 alias dt="cd ~/Desktop"
 alias p="cd ~/projects"
-alias g="git"
+# A function, because with an alias an agent's g() helper would become a git() that calls itself.
+# The function keyword stops a stale alias g from rewriting this line when the file is re-sourced.
+function g { git "$@"; }
 alias h="history"
 alias j="jobs"
 
